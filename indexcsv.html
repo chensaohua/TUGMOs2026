@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Google Sheet Data</title>
+</head>
+<body>
+
+<h2>Scoreboard</h2>
+<div id="table"></div>
+
+<script>
+async function loadData() {
+  const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRh_Y8raLPqYpawbcPhyJqWbXDOPJlCDpcKZvfl_E_IJWw-uvUuGfd8cNg7xyIZq4a_agxuG4ggr0Dv/pub?gid=0&single=true&output=csv";
+
+  const res = await fetch(url);
+  const text = await res.text();
+  const rows = text.split("\n").slice(1);
+  // แปลง CSV → array
+  //const rows = text.split("\n").map(row => row.split(","));
+  const data = rows.map(row => {
+    const [Schoolid, Schoolname, Score, Rank] = row.split(",");
+    return {
+      Schoolname: Schoolname,
+      Score: Number(Score)
+    };
+  });
+  alert(data[1].Schoolname);
+}
+
+loadData();
+</script>
+
+</body>
+</html>
